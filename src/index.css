@@ -1,0 +1,212 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap");
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+==========================================================================
+【AI HANDOVER NOTE】
+1. DESIGN PHILOSOPHY:
+   - Trust-First Architecture: This design system prioritizes psychological safety and credibility for homeowners in financial distress. The visual language must communicate stability, professionalism, and empathy simultaneously.
+   - Neo-minimalism with Purpose: Clean white space (#ffffff base) creates breathing room and reduces cognitive load for stressed users. Every element serves a functional purpose—no decorative noise.
+   - Calming Authority: The green-blue spectrum balances financial optimism (green = growth, money) with institutional trust (blue = stability, reliability). This dual-tone strategy creates visual hierarchy while maintaining emotional equilibrium.
+   - Mobile-First Accessibility: Given the urgency of foreclosure situations, the design must be instantly readable on any device, with touch-friendly targets and clear CTAs.
+
+2. TYPOGRAPHY:
+   - Montserrat (Headings): Geometric sans-serif with strong vertical stress conveys modern professionalism and confidence. Its bold weights (600-800) create clear information hierarchy without aggression—critical for sensitive financial content.
+   - Open Sans (Body): Humanist sans-serif optimized for screen readability. Its open apertures and neutral character ensure accessibility across devices and reading conditions. The slightly rounded terminals soften the clinical feel while maintaining credibility.
+   - IBM Plex Mono (Data/Phone): Used sparingly for phone numbers and technical data. Its clarity at small sizes ensures critical contact information is never misread.
+
+3. COLOR SYSTEM:
+   - Brand Foundation (Green-Blue Spectrum): Primary uses a trustworthy teal-blue (H: 200) that bridges financial green and institutional blue. This hue psychologically signals both 'financial solution' and 'professional guidance.'
+   - Semantic Mapping: --brand maps to --primary (main CTAs), --accent (secondary actions), and --ring (focus states). The --secondary uses a softer sage green (H: 140) for supportive UI elements, reinforcing the 'growth/hope' message without overwhelming.
+   - Success (H: 150, vibrant green): Represents positive outcomes—debt reduction, home preservation. Higher chroma than typical to convey optimism.
+   - Warning (H: 50, warm amber): Used for urgency indicators ('Act Now') without triggering panic—warmer than pure yellow.
+   - Destructive (H: 10, muted red): Reserved for true errors. Lower chroma to avoid alarm in an already stressful context.
+   - Light Mode Dominance: Background at 0.99 (near-pure white) maximizes readability and conveys cleanliness. Foreground at 0.18 ensures WCAG AAA compliance.
+   - Dark Mode (Optional): Provided for accessibility, but light mode is primary given the professional/institutional context.
+
+4. USAGE GUIDE:
+   - Layout: Full-width hero sections with centered content containers (max-width: 1200px). Bento-style card grids for resource listings—each card has subtle border and hover lift effect.
+   - Effects: Minimal use of shadows (prefer borders). Smooth scroll behavior (scroll-behavior: smooth). Hover states use subtle scale (1.02) and ring focus indicators—never aggressive transforms.
+   - CTA Hierarchy: Primary buttons use --primary with high contrast text. 'Get Help Now' and phone CTAs always use primary. Secondary actions (FAQ links, resource cards) use --secondary or --accent.
+   - Trust Signals: Use --muted backgrounds for testimonial sections and trust bars. Icons should be outlined (not filled) to maintain the clean aesthetic.
+   - Mobile Considerations: Hamburger menu at <768px. All touch targets minimum 44x44px. Phone number always visible in sticky header.
+   - Accessibility: Maintain 4.5:1 contrast minimum. Focus rings always visible. Form validation uses --destructive for errors, --success for confirmations.
+==========================================================================
+*/
+
+:root {
+  /* Typography */
+  --font-sans: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+  
+  /* Radius */
+  --radius: 0.5rem;
+
+  /* Core UI Tokens */
+  --background: oklch(0.99 0.002 200);
+  --foreground: oklch(0.18 0.01 220);
+  --card: oklch(0.98 0.003 200);
+  --card-foreground: oklch(0.20 0.01 220);
+  --popover: oklch(0.99 0.002 200);
+  --popover-foreground: oklch(0.18 0.01 220);
+  --primary: oklch(0.52 0.14 200);
+  --primary-foreground: oklch(0.98 0.002 200);
+  --secondary: oklch(0.68 0.10 140);
+  --secondary-foreground: oklch(0.18 0.01 220);
+  --muted: oklch(0.95 0.005 200);
+  --muted-foreground: oklch(0.48 0.02 220);
+  --accent: oklch(0.58 0.12 180);
+  --accent-foreground: oklch(0.98 0.002 200);
+  --destructive: oklch(0.55 0.18 10);
+  --destructive-foreground: oklch(0.98 0.002 10);
+  --border: oklch(0.88 0.01 200);
+  --input: oklch(0.90 0.01 200);
+  --ring: oklch(0.52 0.14 200);
+  
+  /* Chart Tokens */
+  --chart-1: oklch(0.58 0.16 200);
+  --chart-2: oklch(0.65 0.14 150);
+  --chart-3: oklch(0.62 0.12 180);
+  --chart-4: oklch(0.70 0.10 140);
+  --chart-5: oklch(0.55 0.15 220);
+  
+  /* Sidebar Tokens */
+  --sidebar: oklch(0.97 0.003 200);
+  --sidebar-foreground: oklch(0.22 0.01 220);
+  --sidebar-primary: oklch(0.52 0.14 200);
+  --sidebar-primary-foreground: oklch(0.98 0.002 200);
+  --sidebar-accent: oklch(0.68 0.10 140);
+  --sidebar-accent-foreground: oklch(0.18 0.01 220);
+  --sidebar-border: oklch(0.90 0.01 200);
+  --sidebar-ring: oklch(0.52 0.14 200);
+}
+
+.dark {
+  --background: oklch(0.15 0.01 220);
+  --foreground: oklch(0.92 0.005 200);
+  --card: oklch(0.18 0.012 220);
+  --card-foreground: oklch(0.90 0.005 200);
+  --popover: oklch(0.16 0.01 220);
+  --popover-foreground: oklch(0.92 0.005 200);
+  --primary: oklch(0.60 0.16 200);
+  --primary-foreground: oklch(0.15 0.01 220);
+  --secondary: oklch(0.55 0.12 140);
+  --secondary-foreground: oklch(0.92 0.005 200);
+  --muted: oklch(0.25 0.015 220);
+  --muted-foreground: oklch(0.65 0.02 200);
+  --accent: oklch(0.65 0.14 180);
+  --accent-foreground: oklch(0.15 0.01 220);
+  --destructive: oklch(0.60 0.20 10);
+  --destructive-foreground: oklch(0.95 0.005 10);
+  --border: oklch(0.30 0.02 220);
+  --input: oklch(0.28 0.02 220);
+  --ring: oklch(0.60 0.16 200);
+  
+  /* Chart Tokens */
+  --chart-1: oklch(0.65 0.18 200);
+  --chart-2: oklch(0.70 0.16 150);
+  --chart-3: oklch(0.68 0.14 180);
+  --chart-4: oklch(0.72 0.12 140);
+  --chart-5: oklch(0.62 0.17 220);
+  
+  /* Sidebar Tokens */
+  --sidebar: oklch(0.17 0.011 220);
+  --sidebar-foreground: oklch(0.88 0.005 200);
+  --sidebar-primary: oklch(0.60 0.16 200);
+  --sidebar-primary-foreground: oklch(0.15 0.01 220);
+  --sidebar-accent: oklch(0.55 0.12 140);
+  --sidebar-accent-foreground: oklch(0.92 0.005 200);
+  --sidebar-border: oklch(0.28 0.02 220);
+  --sidebar-ring: oklch(0.60 0.16 200);
+}
+
+@theme inline {
+  /* Shadcn Core Mapping */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Charts Mapping */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Sidebar Mapping */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Typography */
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  /* Radius */
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply scroll-smooth antialiased;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans min-h-screen;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+
+  code, pre {
+    @apply font-mono;
+  }
+
+  ::selection {
+    @apply bg-primary/20 text-primary;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/20 rounded-full hover:bg-muted-foreground/40;
+  }
+}
